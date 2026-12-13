@@ -1,119 +1,64 @@
 #!/bin/bash
-myTitle='rohisoa'
-myProfile='profile'
-function headApp () {
+titleTxt=">_ rohisoa: "
+loadingTxt="loading"
+iamTxt=`whoami;echo " | ";uname;echo " | ";uname -o;echo " | ${loadingTxt}..."`
+menuTxt="menu"
+bodyBackgroundCss="'background:grey;color:white;text-align:center'"
+h1BackgroundCss="'background:black;color:green;text-align:center'"
+function proxyPythonBash () {
+echo 'import urllib.request'
+echo 'import http.server'
+echo 'class Handler(http.server.BaseHTTPRequestHandler):'
+echo '	def do_GET(self):'
+echo '		url = "http://192.168.0.1" + self.path'
+echo '		r = urllib.request.urlopen(url)'
+echo "		html = r.read().decode('utf-8', errors='ignore')"
+echo '		html = html.replace("<title>", "<title>'${titleTxt}' - ")'
+echo '		html = html.replace("Router", "Rohisoa router")'
+echo '		html = html.replace("<body>", "<body><h1 style='${h1BackgroundCss}'>'${titleTxt}'</h1>")'
+echo '		html = html.replace("</body>", "<script>alert('"'${titleTxt}'"')</script></body>")'
+echo '		self.send_response(200)'
+echo '		self.send_header("Content-type", "text/html")'
+echo '		self.end_headers()'
+echo '		self.wfile.write(html.encode())'
+echo '	def log_message(self, format, *args):'
+echo '		print(args[0])'
+echo 'print("Proxy running on port 8000...")'
+echo 'http.server.HTTPServer(("0.0.0.0", 8000),Handler).serve_forever()'
+}
+function webBash () {
 clear
-echo ${myTitle}
+headBash
+ip a
+proxyPythonBash | python3
+}
+function headBash () {
+clear
+echo 'print("========================================================================")' | python3
+echo 'print("'${titleTxt}'")' | python3
+echo 'print("------------------------------------------------------------------------")' | python3
 date
-echo 'Welcome '`cat profiles.txt`': '${phoneNumber}
-echo '---------------------------------'
-whoami
-sudo whoami
-uname
-uname -o
-echo '---------------------------------'
+echo 'print("'${iamTxt}'")' | python3
+echo 'print("========================================================================")' | python3
 }
-function listApp () {
-clear
-headApp
-date
-echo '---------------------------------------------'
-cat -n users.txt
-echo '---------------------------------------------'
-echo '1) Back'
-echo '---------------------------------------------'
-read -p ">_ Choose: " newPrev
-case ${newPrev} in
-1) bodyApp;;
+function bodyBash () {
+echo 'print("'${menuTxt}'")' | python3
+echo 'print("------------------------------------------------------------------------")' | python3
+echo 'print("1 - Web,	2 - Apk,	3 - CLI,")' | python3
+echo 'print("4 - Texto,	5 - WhatApp,	6 - Exit,")' | python3
+echo 'print("------------------------------------------------------------------------")' | python3
+read -p "${titleTxt}" bodyCheck
+case ${bodyCheck} in
+1) webBash;;
+2);;
+3);;
+4) nc 192.168.0.1;;
+5);;
+6) exit 0;;
 esac
+echo 'print("------------------------------------------------------------------------")' | python3
 }
-function newProfile () {
-clear
-headApp
-profileApp
-}
-function loadProfile () {
-headApp
-profileApp
-}
-function menuTools () {
-clear
-headApp
-echo '1) Xrepo'
-echo '2) Exit'
-echo '---------------------------------'
-read -p '>_ Choice: ' toolChoice
-case ${toolChoice} in
-1) xrepo;;
-2) exit 0;;
-esac
-}
-function bodyApp () {
-clear
-headApp
-function profileApp () {
-clear
-headApp
-pwd
-read -p '>_ Username: ' userName
-read -p '>_ Phone number: ' phoneNumber
-read -p '>_ Password: ' passWord
-if grep -q "${userName}:" users.txt
-then
-echo "User already exists in users.txt"
-else
-echo "${userName}: ${passWord}: ${phoneNumber}" >> users.txt
-> profiles.txt
-echo "${userName}: ${phoneNumber}" >> profiles.txt
-clear
-headApp
-echo "Saved to users.txt"
-bodyApp
-fi
-headApp
-echo '1) New profile'
-echo '2) User list'
-echo '3) Login'
-echo '4) Tools'
-echo '5) Cancel'
-echo '---------------------------------'
-read -p '>_ Choice: ' pAc
-case ${pAc} in
-1) newProfile;;
-2) listApp;;
-3) loadProfile;;
-4) menuTools;;
-5) exit 0;;
-*) echo 'Wrong choice';;
-esac
-}
-echo '1) Profile'
-echo '2) User list'
-echo '3) Tools'
-echo '4) Exit'
-echo '---------------------------------'
-read -p '>_ Choice: ' newProfile
-case ${newProfile} in
-1) profileApp;;
-2) listApp;;
-3) menuTools;;
-4) exit 0;;
-*) echo 'Wrong choice.'
-esac
-}
-function footApp () {
-clear
-headApp
-echo 'Hello' ${userName}'.'
-bodyApp
-}
-function runApp () {
-clear
-footApp
-return
-}
-while true
-do
-clear
-runApp
-done
+headBash
+bodyBash
+echo 'print("'${titleTxt}'")' | python3
+echo 'print("========================================================================")' | python3
