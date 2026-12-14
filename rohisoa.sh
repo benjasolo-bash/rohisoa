@@ -3,8 +3,9 @@ titleTxt=">_ rohisoa: "
 loadingTxt="loading"
 iamTxt=`whoami;echo " | ";uname;echo " | ";uname -o;echo " | ${loadingTxt}..."`
 menuTxt="menu"
-bodyBackgroundCss="'background:grey;color:white;text-align:center'"
-h1BackgroundCss="'background:black;color:green;text-align:center'"
+bodyBackgroundCss="'background:green;color:black;text-align:center'"
+h1BackgroundCss="'position:fixed;padding:0px;margin:0px;top:0px;left:5px;right:5px;background:black;color:green;text-align:center'"
+selectBackgroundCss="'background:black;color:grey;text-align:center'"
 function proxyPythonBash () {
 echo 'import urllib.request'
 echo 'import http.server'
@@ -13,9 +14,9 @@ echo '	def do_GET(self):'
 echo '		url = "http://192.168.0.1" + self.path'
 echo '		r = urllib.request.urlopen(url)'
 echo "		html = r.read().decode('utf-8', errors='ignore')"
-echo '		html = html.replace("<title>", "<title>'${titleTxt}' - ")'
+echo '		html = html.replace("<title>", "<title>'${titleTxt}'</title>")'
 echo '		html = html.replace("Router", "Rohisoa router")'
-echo '		html = html.replace("<body>", "<body><h1 style='${h1BackgroundCss}'>'${titleTxt}'</h1>")'
+echo '		html = html.replace("<body>", "<body style='${bodyBackgroundCss}'><h1 style='${h1BackgroundCss}'>'${titleTxt}'<small style='${bodyBackgroundCss}'>'${iamTxt}'</small></h1>")'
 echo '		html = html.replace("</body>", "<script>alert('"'${titleTxt}'"')</script></body>")'
 echo '		self.send_response(200)'
 echo '		self.send_header("Content-type", "text/html")'
